@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>就活バディ | 友達紹介</title>
+<meta name="description" content="紹介コードを使って就活バディに登録すると、紹介した方とされた方の双方にAI添削5回分のクレジットが付きます。">
+<style>
+:root { --accent:#2853C2; --accent-dark:#1D439F; --text:#172033; --muted:#5E687A; --line:#D8E0F0; --soft:#EEF2FA; --ok:#16704A; --warn:#8A4B08; }
+* { box-sizing:border-box; }
+body { margin:0; background:linear-gradient(180deg,#EAF0FF 0,#fff 330px); color:var(--text); font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; font-size:15px; line-height:1.75; -webkit-text-size-adjust:100%; }
+main { max-width:640px; margin:0 auto; padding:34px 18px 56px; }
+.brand { display:flex; align-items:center; gap:12px; margin-bottom:24px; }
+.mark { width:52px; height:52px; border-radius:15px; display:grid; place-items:center; color:#fff; background:linear-gradient(145deg,#5B83E6,var(--accent)); font-size:24px; font-weight:800; box-shadow:0 8px 22px rgba(40,83,194,.22); }
+.brand strong { display:block; font-size:21px; line-height:1.3; }
+.brand span { display:block; color:var(--muted); font-size:12px; }
+h1 { font-size:28px; line-height:1.38; letter-spacing:-.02em; margin:0 0 12px; }
+.lead { margin:0 0 22px; color:#354057; }
+.card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:20px; box-shadow:0 10px 30px rgba(23,32,51,.07); margin:18px 0; }
+.card h2 { font-size:17px; margin:0 0 10px; }
+.code-label { color:var(--muted); font-size:12px; font-weight:700; letter-spacing:.08em; margin:0 0 6px; }
+.code-row { display:flex; gap:10px; align-items:stretch; }
+code { flex:1; min-width:0; display:grid; place-items:center; padding:13px 10px; border:1px dashed #AFC0E5; border-radius:12px; background:var(--soft); color:var(--accent-dark); font:800 24px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.14em; overflow-wrap:anywhere; }
+button,.store { appearance:none; border:0; border-radius:12px; font:inherit; font-weight:800; cursor:pointer; text-decoration:none; }
+#copy { padding:0 18px; background:#fff; color:var(--accent); border:1px solid var(--accent); }
+#status { min-height:24px; margin:8px 0 0; font-size:13px; color:var(--muted); }
+#status.ok { color:var(--ok); } #status.warn { color:var(--warn); }
+.store { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; padding:16px 18px; margin-top:8px; background:var(--accent); color:#fff; font-size:17px; box-shadow:0 9px 22px rgba(40,83,194,.24); }
+.store:active { background:var(--accent-dark); }
+.apple { font-size:23px; line-height:1; }
+.note { color:var(--muted); font-size:12px; line-height:1.65; margin:10px 2px 0; }
+ol,ul { margin:0; padding-left:1.45em; } li { margin:6px 0; }
+.features { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+.feature { background:var(--soft); border-radius:13px; padding:13px; }
+.feature strong { display:block; color:var(--accent-dark); margin-bottom:2px; }
+.feature span { color:var(--muted); font-size:12px; line-height:1.55; display:block; }
+.manual { display:none; margin-top:12px; }
+.manual.show { display:block; }
+.manual label { display:block; font-weight:700; font-size:13px; margin-bottom:6px; }
+.manual-row { display:flex; gap:8px; }
+input { flex:1; min-width:0; border:1px solid #B9C5DC; border-radius:12px; padding:12px; font:700 16px ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.1em; text-transform:uppercase; }
+#apply { padding:0 16px; background:var(--accent); color:#fff; }
+.links { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:24px; }
+a { color:var(--accent); }
+footer { color:var(--muted); font-size:12px; text-align:center; margin-top:34px; }
+@media (max-width:420px) { h1{font-size:25px} .features{grid-template-columns:1fr} .code-row{align-items:stretch} code{font-size:21px} #copy{padding:0 13px} }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><div class="mark" aria-hidden="true">就</div><div><strong>就活バディ</strong><span>ガクチカから企業分析まで、就活の全てを管理</span></div></div>
+
+  <h1>紹介コードで、AI添削5回分をもらおう</h1>
+  <p class="lead">就活バディは、自己分析、ESの赤ペン添削、企業検索・分析、AI模擬面接、締切と予定の管理をひとつにまとめたiOSアプリです。まず紹介コードをコピーしてから、App Storeへ進んでください。</p>
+
+  <section class="card" aria-labelledby="code-title">
+    <p class="code-label" id="code-title">あなたの紹介コード</p>
+    <div class="code-row"><code id="code">確認中</code><button id="copy" type="button">コピー</button></div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div class="manual" id="manual">
+      <label for="manual-code">紹介してくれた人から届いたコード</label>
+      <div class="manual-row"><input id="manual-code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="8文字のコード"><button id="apply" type="button">表示</button></div>
+    </div>
+    <a class="store" id="store" href="https://apps.apple.com/jp/app/id6841369523"><span>App Storeで就活バディを見る</span></a>
+    <p class="note">ボタンを押すと、表示中の紹介コードのコピーも試みます。アプリ公開前や、配信対象外の国・地域では、App Storeにページが表示されない場合があります。</p>
+  </section>
+
+  <section class="card">
+    <h2>受け取り方</h2>
+    <ol>
+      <li>上の紹介コードをコピーします。</li>
+      <li>App Storeから就活バディをインストールします。</li>
+      <li>アプリの新規登録を進め、最後の連絡先画面にある「紹介コード（任意）」へ貼り付けます。</li>
+      <li>登録が完了し、コードが適用されると、あなたと紹介した方の双方にAI添削5回分のクレジットが付きます。</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>特典の内容と上限</h2>
+    <ul>
+      <li>特典は、紹介された方と紹介した方の双方にAI添削5回分です。クレジットは無料体験のAI添削1回の後に自動で使われます。</li>
+      <li>紹介特典が成立するのは、紹介者1人あたり5人分までです。上限に達したコードは適用できず、双方とも付与されません。</li>
+      <li>自分のコードは使えません。紹介コードの適用は1人1回までです。</li>
+      <li>このページで確認するのはコードの形式だけです。実際に適用できるかは、登録時にサーバーで確認されます。</li>
+      <li>有料プランは月額400円（税込）の自動更新サブスクリプションです。インターン・説明会・スカウトは準備中のため、現在は利用できません。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>就活バディでできること</h2>
+    <div class="features">
+      <div class="feature"><strong>ES赤ペン添削</strong><span>書いた文章へ直接修正と理由を返します</span></div>
+      <div class="feature"><strong>自己分析</strong><span>診断とガクチカ素材をESの材料へ</span></div>
+      <div class="feature"><strong>企業検索・分析</strong><span>87,000社以上から確認できた情報を整理</span></div>
+      <div class="feature"><strong>AI模擬面接</strong><span>文章ベースで深掘り質問と評価まで</span></div>
+    </div>
+    <p class="note">内定を保証するものではありません。AIの回答や企業情報には誤りが含まれる場合があるため、応募前に企業の公式サイト等で確認してください。</p>
+  </section>
+
+  <nav class="links" aria-label="関連ページ">
+    <a href="/">サポート</a><a href="/terms">利用規約</a><a href="/privacy">プライバシーポリシー</a><a href="mailto:support@shukatsubuddy.com">お問い合わせ</a>
+  </nav>
+  <footer>© GeezTech株式会社</footer>
+</main>
+<script>
+(function () {
+  var codeEl = document.getElementById('code');
+  var statusEl = document.getElementById('status');
+  var copyEl = document.getElementById('copy');
+  var manualEl = document.getElementById('manual');
+  var inputEl = document.getElementById('manual-code');
+  var current = '';
+
+  function normalize(value) { return (value || '').trim().toUpperCase(); }
+  function valid(value) { return /^[0-9A-F]{8}$/.test(value); }
+  function setStatus(text, kind) { statusEl.textContent = text; statusEl.className = kind || ''; }
+  function show(value, message) {
+    current = valid(value) ? value : '';
+    codeEl.textContent = current || 'コード未設定';
+    copyEl.disabled = !current;
+    manualEl.classList.toggle('show', !current);
+    setStatus(message || (current ? '登録の最後の画面で、このコードを貼り付けてください。' : 'リンクに紹介コードがありません。届いたメッセージのコードを入力してください。'), current ? '' : 'warn');
+  }
+  function copyCode(showResult) {
+    if (!current) return Promise.resolve(false);
+    function done(ok) {
+      if (showResult) setStatus(ok ? '紹介コードをコピーしました。' : '自動でコピーできませんでした。コードを長押ししてコピーしてください。', ok ? 'ok' : 'warn');
+      return ok;
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(current).then(function(){ return done(true); }, function(){ return done(false); });
+    }
+    var area = document.createElement('textarea');
+    area.value = current; area.setAttribute('readonly',''); area.style.position='fixed'; area.style.opacity='0';
+    document.body.appendChild(area); area.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    area.remove(); return Promise.resolve(done(ok));
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  var fromLink = normalize(params.get('code') || params.get('referral') || '');
+  if (valid(fromLink)) show(fromLink);
+  else if (fromLink) show('', 'リンクのコード形式を確認できませんでした。届いたメッセージの8文字のコードを入力してください。');
+  else show('');
+
+  copyEl.addEventListener('click', function(){ copyCode(true); });
+  document.getElementById('apply').addEventListener('click', function(){
+    var value = normalize(inputEl.value);
+    if (!valid(value)) { setStatus('紹介コードは0〜9とA〜Fの8文字です。届いたコードを確認してください。', 'warn'); return; }
+    show(value, '紹介コードを表示しました。コピーしてからApp Storeへ進んでください。');
+    try { history.replaceState(null, '', window.location.pathname + '?code=' + encodeURIComponent(value)); } catch (e) {}
+  });
+  inputEl.addEventListener('keydown', function(event){ if (event.key === 'Enter') document.getElementById('apply').click(); });
+  document.getElementById('store').addEventListener('click', function(){ copyCode(false); });
+})();
+</script>
+</body>
+</html>
