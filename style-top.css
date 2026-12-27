@@ -1,0 +1,644 @@
+/* 就活バディ 公式サイト v2
+   設計原則: 8ptスペーシンググリッド / 本文16px・行間1.9
+   色: 白基調 + ブランドブルー #2454E7、赤 #E5484D は赤ペン表現だけに使う */
+
+:root {
+  --blue: #2454E7;
+  --blue-dark: #1B41B8;
+  --blue-soft: #EEF2FD;
+  --red: #E5484D;
+  --ink: #1C2333;
+  --ink-2: #333A45;
+  --gray: #5B6472;
+  --line: #E3E6EC;
+  --radius: 20px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+    "Yu Gothic", YuGothic, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; }
+
+a { color: var(--blue); }
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- ヘッダー ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand img {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.site-nav a {
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.site-nav a:hover { color: var(--blue); }
+
+/* ---------- ボタン ---------- */
+.btn {
+  display: inline-block;
+  background: var(--blue);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  padding: 15px 30px;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(36, 84, 231, 0.28);
+  transition: background 0.2s, transform 0.2s;
+}
+.btn:hover { background: var(--blue-dark); }
+.btn.small {
+  font-size: 14px;
+  padding: 9px 18px;
+  box-shadow: none;
+  color: #fff;
+}
+.btn-white {
+  background: #fff;
+  color: var(--blue);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+.btn-white:hover { background: #EAF0FF; }
+
+/* ---------- 電話フレーム ---------- */
+.phone-frame {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 34px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 24px 48px rgba(28, 35, 51, 0.14), 0 4px 12px rgba(28, 35, 51, 0.08);
+}
+.phone-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- ファーストビュー ---------- */
+.hero {
+  position: relative;
+  background: linear-gradient(180deg, #E9EFFF 0%, #F6F9FF 55%, #FFFFFF 100%);
+  padding: 44px 0 72px;
+  overflow: hidden;
+}
+.hero-badge {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--blue);
+  border: 1.5px solid var(--blue);
+  border-radius: 999px;
+  padding: 3px 14px;
+  background: #fff;
+}
+.hero-title {
+  margin: 20px 0 0;
+  font-size: clamp(36px, 10vw, 46px);
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+.redpen {
+  position: relative;
+  white-space: nowrap;
+}
+.redpen::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: 2px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+body.hero-play .redpen::after {
+  transform: scaleX(1);
+  transition: transform 0.55s cubic-bezier(0.6, 0, 0.3, 1) 1.05s;
+}
+.lead {
+  margin: 22px 0 0;
+  font-size: 16px;
+  line-height: 1.95;
+  color: var(--ink-2);
+  max-width: 560px;
+}
+.hero-cta {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.hero-note {
+  font-size: 13.5px;
+  color: var(--gray);
+}
+.hero-visual {
+  position: relative;
+  margin-top: 8px;
+  text-align: center;
+}
+.hero-phone {
+  width: min(320px, 86vw);
+  margin: 0 auto;
+}
+/* 赤ペンの線（スマホ: 電話の上から見出し方向へ） */
+.redline {
+  display: block;
+  width: min(390px, 100%);
+  height: 110px;
+  margin: 0 auto -6px;
+}
+.redline path {
+  stroke: var(--red);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+body.hero-play .redline path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.95s cubic-bezier(0.5, 0, 0.3, 1) 0.15s;
+}
+.redline-pc { display: none; }
+
+/* ---------- セクション共通 ---------- */
+.block { padding: 80px 0; }
+.block.soft { background: var(--blue-soft); }
+.section-title {
+  margin: 0;
+  font-size: clamp(24px, 6.4vw, 30px);
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+.section-sub {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--gray);
+}
+
+/* ---------- 4ステップ タイムライン ---------- */
+.timeline-block {
+  position: relative;
+  padding-bottom: 96px;
+}
+.timeline-wrap { position: relative; }
+.timeline {
+  list-style: none;
+  margin: 44px 0 0;
+  padding: 0;
+  position: relative;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 24px;
+  top: 10px;
+  bottom: 10px;
+  width: 6px;
+  border-radius: 3px;
+  background: var(--blue);
+}
+.timeline li {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  padding: 0 0 36px;
+}
+.timeline li:last-child { padding-bottom: 0; }
+.tl-node {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 54px;
+  text-align: center;
+  box-shadow: 0 0 0 6px #fff;
+}
+.tl-body { padding-top: 4px; }
+.tl-body .step-no {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--blue);
+}
+.tl-body h3 {
+  margin: 2px 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.tl-body p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--ink-2);
+}
+/* タイムラインの線が次の青セクションへ流れ込む */
+.tl-flow-line {
+  position: absolute;
+  left: 44px; /* container padding 20px + line center 27px - width/2 */
+  bottom: -4px;
+  width: 6px;
+  height: 100px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(180deg, var(--blue) 0%, rgba(255, 255, 255, 0.65) 100%);
+  z-index: 2;
+}
+
+/* ---------- 見せ場（ショーケース） ---------- */
+.showcase { padding: 88px 0 96px; }
+.showcase-soft { background: #F2F5FE; }
+.showcase-label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--blue);
+}
+.showcase-title {
+  margin: 14px 0 0;
+  font-size: clamp(27px, 7.4vw, 34px);
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+}
+.showcase-text {
+  margin: 20px 0 0;
+  font-size: 16px;
+  line-height: 1.95;
+  color: var(--ink-2);
+  max-width: 640px;
+}
+.showcase-visual {
+  margin-top: 40px;
+  text-align: center;
+}
+.showcase-visual .phone-frame {
+  width: min(330px, 88vw);
+  margin: 0 auto;
+}
+/* 見せ場① 赤ペン: 青ベタ背景・唯一の強調セクション */
+.showcase-redpen {
+  background: var(--blue);
+  color: #fff;
+}
+.showcase-redpen .showcase-label { color: #C9D7FF; }
+.showcase-redpen .showcase-text { color: #E4EBFF; }
+.phone-on-blue {
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 30px 60px rgba(10, 25, 80, 0.35), 0 6px 16px rgba(10, 25, 80, 0.25);
+}
+
+/* ---------- ホーム＋模擬面接（小さめ） ---------- */
+.mini-grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.mini-card h3 {
+  margin: 18px 0 6px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.mini-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--ink-2);
+}
+.phone-mini { border-radius: 26px; }
+
+/* ---------- 使い方 ---------- */
+.howto-block { background: #fff; }
+.howto-list {
+  list-style: none;
+  counter-reset: howto;
+  margin: 40px 0 0;
+  padding: 0;
+}
+.howto-list li {
+  counter-increment: howto;
+  position: relative;
+  padding: 24px 0 24px 64px;
+  border-top: 1px solid var(--line);
+}
+.howto-list li:last-child { border-bottom: 1px solid var(--line); }
+.howto-list li::before {
+  content: counter(howto);
+  position: absolute;
+  left: 0;
+  top: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 44px;
+  text-align: center;
+}
+.howto-list h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.55;
+}
+.howto-list p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--ink-2);
+}
+
+/* ---------- ブログカード ---------- */
+.post-cards {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+.post-card {
+  display: block;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(28, 35, 51, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.post-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(28, 35, 51, 0.1);
+}
+.post-meta {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--gray);
+}
+.post-tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--blue);
+  background: var(--blue-soft);
+  border-radius: 6px;
+  padding: 2px 9px;
+}
+.post-card h3 {
+  margin: 12px 0 8px;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.55;
+}
+.post-card p:last-child {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--ink-2);
+}
+.more-link { margin: 28px 0 0; }
+.more-link a { font-weight: 700; text-decoration: none; }
+.more-link a:hover { text-decoration: underline; }
+
+/* ---------- FAQアコーディオン ---------- */
+.faq-list { margin-top: 36px; }
+.faq-item {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+.faq-item + .faq-item { margin-top: 12px; }
+.faq-item summary {
+  position: relative;
+  cursor: pointer;
+  list-style: none;
+  padding: 18px 48px 18px 20px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--blue);
+  transition: transform 0.25s;
+}
+.faq-item[open ] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq-item > p {
+  margin: 0;
+  padding: 0 20px 20px;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--ink-2);
+}
+
+/* ---------- 最終CTA ---------- */
+.final-cta {
+  background: var(--blue);
+  color: #fff;
+  text-align: center;
+  padding: 76px 0 84px;
+}
+.final-cta .app-icon {
+  width: 76px;
+  height: 76px;
+  border-radius: 19px;
+  box-shadow: 0 12px 28px rgba(10, 25, 80, 0.3);
+}
+.final-cta h2 {
+  margin: 22px 0 0;
+  font-size: clamp(25px, 6.8vw, 32px);
+  font-weight: 800;
+  line-height: 1.5;
+}
+.final-cta p {
+  margin: 14px auto 0;
+  font-size: 15.5px;
+  line-height: 1.9;
+  color: #E4EBFF;
+  max-width: 520px;
+}
+.final-cta .btn { margin-top: 30px; }
+
+/* ---------- フッター ---------- */
+.site-footer {
+  padding: 44px 0 40px;
+  border-top: 1px solid var(--line);
+}
+.site-footer .container {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.site-footer nav {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.site-footer nav a {
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+.site-footer nav a:hover { color: var(--blue); }
+.copyright {
+  margin: 0;
+  font-size: 13px;
+  color: var(--gray);
+}
+
+/* ---------- フェードイン ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- スマホ調整 ---------- */
+@media (max-width: 820px) {
+  .site-nav a:not(.btn) { display: none; }
+  .block { padding: 64px 0; }
+  .showcase { padding: 72px 0 80px; }
+  .timeline-block { padding-bottom: 84px; }
+}
+
+/* ---------- PC ---------- */
+@media (min-width: 900px) {
+  .hero { padding: 64px 0 96px; }
+  .hero .container {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 48px;
+    align-items: center;
+  }
+  .hero-visual { margin-top: 0; }
+  .hero-phone { width: 340px; }
+  .redline { display: none; }
+  .redline-pc {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .redline-pc path {
+    stroke: var(--red);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+  }
+  body.hero-play .redline-pc path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.95s cubic-bezier(0.5, 0, 0.3, 1) 0.15s;
+  }
+  .post-cards { grid-template-columns: repeat(3, 1fr); }
+  .mini-grid { gap: 32px; }
+  .mini-card {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .mini-card h3 { margin-top: 6px; }
+  .showcase-visual .phone-frame { width: 360px; }
+}
+
+/* ---------- コンテナ中央寄せ後の流れ込みライン位置 ---------- */
+@media (min-width: 1120px) {
+  .tl-flow-line { left: calc(50% - 540px + 44px); }
+}
+
+/* ---------- モーション削減 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .redpen::after { transform: scaleX(1); transition: none; }
+  .redline path, .redline-pc path { stroke-dashoffset: 0; transition: none; }
+  .btn, .post-card { transition: none; }
+}
