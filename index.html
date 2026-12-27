@@ -3,90 +3,260 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>就活バディ | サポート</title>
-<style>
-:root { --accent: #2853C2; --text: #1a1a1a; --muted: #666;}
-* { box-sizing: border-box;}
-body {
-margin: 0; padding: 24px 16px 64px;
-background: #fff; color: var(--text);
-font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
-font-size: 15px; line-height: 1.85;
--webkit-text-size-adjust: 100%;
-}
-main { max-width: 760px; margin: 0 auto;}
-h1 {
-font-size: 24px; line-height: 1.4; margin: 0 0 8px;
-padding-bottom: 12px; border-bottom: 3px solid var(--accent);
-}
-.date { color: var(--muted); font-size: 13px; margin: 0 0 24px;}
-.intro { margin: 0 0 28px;}
-h2 {
-font-size: 17px; margin: 32px 0 10px; color: var(--accent);
-}
-h3 { font-size: 15px; margin: 18px 0 6px;}
-p { margin: 0 0 10px;}
-ol, ul { margin: 0 0 10px; padding-left: 1.6em;}
-li { margin-bottom: 4px;}
-table {
-width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 14px;
-}
-th, td {
-border: 1px solid #d0d7e6; padding: 8px 10px; text-align: left; vertical-align: top;
-}
-th { background: #EEF2FA;}
-.contact {
-margin-top: 12px; padding: 14px 16px;
-background: #EEF2FA; border-radius: 8px;
-}
-.contact p { margin: 0;}
-.end { text-align: center; color: var(--muted); margin-top: 40px;}
-footer { max-width: 760px; margin: 40px auto 0; color: var(--muted); font-size: 12px; text-align: center;}
-a { color: var(--accent);}
-</style>
+<title>就活バディ｜自己分析・ES添削・模擬面接・企業研究をひとつにまとめた就活アプリ</title>
+<meta name="description" content="就活バディは、自己分析からES作成・AI添削、模擬面接、企業研究まで、就活の準備をひとつのアプリで進められる就活支援アプリです。AI添削は1回無料で試せます。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="就活バディ">
+<meta property="og:title" content="就活バディ｜自己分析・ES添削・模擬面接・企業研究をひとつに">
+<meta property="og:description" content="就活の準備をひとつのアプリで。自己分析→ES作成・添削→模擬面接→企業研究の一貫フローで、やることを整理しながら進められます。">
+<meta property="og:image" content="https://shukatsubuddy.com/assets/screen-home.png">
+<meta property="og:url" content="https://shukatsubuddy.com/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <img src="assets/icon.png" alt="就活バディのアプリアイコン">
+      就活バディ
+    </a>
+    <nav class="site-nav">
+      <a href="#features">機能</a>
+      <a href="#howto">使い方</a>
+      <a href="blog/index.html">ブログ</a>
+      <a href="#faq">よくある質問</a>
+      <a class="btn small" href="https://apps.apple.com/jp/app/id6841369523">App Storeで見る</a>
+    </nav>
+  </div>
+</header>
+
 <main>
-<h1>就活バディ</h1>
-<p class="date">サポートページ</p>
 
-<p class="intro">就活バディは、GeezTech株式会社が運営するiOSアプリケーションです。エントリーシート（ES）の作成支援とAI添削、企業情報の検索・閲覧、自己分析・各種診断、AI模擬面接（文章ベース）、スケジュール管理、持ち物チェックリストを利用できます。インターン・説明会・スカウトは準備中のため、現在は利用できません。</p>
+  <!-- ヒーロー -->
+  <div class="hero">
+    <div class="container">
+      <div class="hero-text">
+        <span class="hero-badge">就活OS</span>
+        <h1>就活の準備を、<br><span class="accent">ひとつのアプリ</span>で進める。</h1>
+        <p class="lead">
+          就活バディは、自己分析からES作成・添削、模擬面接、企業研究までをひとつにまとめた就活支援アプリです。
+          バラバラになりがちな就活の作業を、順番に沿って進められます。
+        </p>
+        <div class="hero-cta">
+          <a class="btn" href="https://apps.apple.com/jp/app/id6841369523">App Storeでダウンロード</a>
+          <span class="hero-note">AI添削は1回無料で試せます</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <span class="phone-frame"><img src="assets/screen-home.png" alt="就活バディのホーム画面。就職までの日数と今日やることが表示される"></span>
+      </div>
+    </div>
+  </div>
 
-<h2>紹介コードをお持ちの方へ</h2>
-<p>紹介リンクや紹介コードが届いた方は、<a href="/invite/">友達紹介ページ</a>からコードを確認・コピーして、App Storeの就活バディのページへ進めます。新規登録の最後の連絡先画面で「紹介コード（任意）」へ入力し、コードが適用されると、紹介された方と紹介した方の双方にAI添削5回分のクレジットが付きます（紹介特典は紹介者1人あたり5人分まで）。</p>
+  <!-- 一貫フロー -->
+  <section class="block">
+    <div class="container">
+      <h2 class="section-title">自己分析から企業研究まで、一貫した流れで</h2>
+      <p class="section-sub">就活の準備は、順番に進めると整理しやすくなります。</p>
+      <ol class="flow">
+        <li>
+          <span class="step-no">STEP 1</span>
+          <span class="step-name">自己分析</span>
+          <p>性格タイプ診断と経験の棚卸しで、自分の強みと材料を整理します。</p>
+        </li>
+        <li>
+          <span class="step-no">STEP 2</span>
+          <span class="step-name">ES作成・添削</span>
+          <p>企業を選んでESを書き、AI添削で文章を見直します。</p>
+        </li>
+        <li>
+          <span class="step-no">STEP 3</span>
+          <span class="step-name">模擬面接</span>
+          <p>長所・短所などの質問に、声に出して答える練習ができます。</p>
+        </li>
+        <li>
+          <span class="step-no">STEP 4</span>
+          <span class="step-name">企業研究</span>
+          <p>企業の基本情報や公式サイト、関連ニュースを確認します。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-<h2>料金と利用上限</h2>
-<ul>
-<li>有料プラン「月額プレミアム」は月額400円（税込）の自動更新サブスクリプションです。料金はApple IDに請求されます。</li>
-<li>有料プランのAI添削は毎月500回まで（直近30日の利用回数で数えます）、1週間あたり120回まで（直近7日の利用回数で数えます）です。その他のAI機能の利用上限は<a href="/terms">利用規約</a>に記載しています。</li>
-<li>AIによる添削・スコア・企業情報には誤りが含まれる場合があります。応募前に企業の公式サイト等で内容を確認してください。</li>
-</ul>
+  <!-- 機能紹介 -->
+  <section class="block soft" id="features">
+    <div class="container">
+      <h2 class="section-title">機能紹介</h2>
+      <p class="section-sub">実際のアプリ画面とあわせて紹介します。</p>
+      <div class="features">
 
-<h2>よくある質問</h2>
+        <div class="feature-card">
+          <span class="phone-frame"><img src="assets/screen-diagnosis.png" alt="自己分析の診断画面"></span>
+          <div>
+            <h3>自己分析・経験の棚卸し</h3>
+            <p>
+              性格タイプ診断（48問）や、学業・アルバイトなどの経験を書き出す「経験の棚卸し」で、
+              ESや面接で使う材料を整理できます。自分の強みやタイプを確認するところから始められます。
+            </p>
+          </div>
+        </div>
 
-<h3>解約（自動更新の停止）はどうすればよいですか</h3>
-<p>iOSの「設定」アプリから、ご自分の名前 →「サブスクリプション」の順に進んで解約できます。期間終了の24時間前までに解約手続が完了しない場合、サブスクリプションは自動で更新されます。解約しても、支払済みの期間の終わりまでは利用できます。アプリを削除しただけでは解約されません。返金についてはApple Inc.の定める条件・手続に従います。</p>
+        <div class="feature-card">
+          <span class="phone-frame"><img src="assets/screen-es-redpen.png" alt="ES添削の赤ペン画面"></span>
+          <div>
+            <h3>ES作成・AI添削</h3>
+            <p>
+              企業を選んでESを作成し、書いた文章をAI添削に出すことができます。
+              添削は実際の文章への赤ペン形式で返ってくるので、直す場所が分かりやすくなっています。
+              AI添削は1回無料で試せます。
+            </p>
+          </div>
+        </div>
 
-<h3>購入を復元するにはどうすればよいですか</h3>
-<p>購入したときと同じApple IDでサインインしたうえで、アプリ内のマイページから「プレミアムプラン」の画面を開き、「購入を復元」を押してください。復元できる購入が見つからない場合は、Apple IDとサブスクリプションの状態を確認してください。</p>
+        <div class="feature-card">
+          <span class="phone-frame"><img src="assets/screen-overview.png" alt="ホーム画面の今日やることに模擬面接が表示されている様子"></span>
+          <div>
+            <h3>模擬面接</h3>
+            <p>
+              長所・短所など、面接で聞かれやすいテーマで模擬面接の練習ができます。
+              頭の中で考えるだけでなく、声に出して答える練習を重ねられます。
+            </p>
+          </div>
+        </div>
 
-<h3>アカウントを削除するにはどうすればよいですか</h3>
-<p>アプリ内のマイページの「アカウントを削除」から削除できます。削除すると、サーバー上の登録情報等と、端末内に保存されたESの下書き・添削履歴・診断結果等が消え、元に戻せません（端末のカレンダーへ書き出し済みの予定は残ります）。アカウントを削除してもサブスクリプションの自動更新は止まりませんので、加入中の方は上記の方法で別途解約してください。</p>
+        <div class="feature-card">
+          <span class="phone-frame"><img src="assets/screen-company.png" alt="企業研究の画面"></span>
+          <div>
+            <h3>企業研究</h3>
+            <p>
+              気になる企業の基本情報を確認できるほか、公式サイトや製品ページへのリンク、
+              関連ニュースからも調べられます。企業分析の一覧もあわせて確認できます。
+            </p>
+          </div>
+        </div>
 
-<h3>企業情報に誤りがある場合はどうすればよいですか</h3>
-<p>企業情報の誤り・訂正のご連絡は、下記のお問い合わせ先までメールでお願いします。企業のご担当者様からの訂正・削除のご依頼も同じ窓口で受け付けます。対象の企業名と、訂正が必要な内容をお知らせください。</p>
+      </div>
+    </div>
+  </section>
 
-<h2>お問い合わせ</h2>
-<div class="contact">
-<p>GeezTech株式会社 就活バディ サポート<br>メールアドレス：<a href="mailto:support@shukatsubuddy.com">support@shukatsubuddy.com</a></p>
-</div>
+  <!-- 使い方 -->
+  <section class="block" id="howto">
+    <div class="container">
+      <h2 class="section-title">使い方</h2>
+      <p class="section-sub">ホーム画面に「今日やること」が出るので、順番に進めるだけです。</p>
+      <div class="howto">
+        <ol>
+          <li>
+            <h3>アプリをダウンロードする</h3>
+            <p>App Storeから就活バディをダウンロードします。卒業年度を設定すると、就職までの日数がホーム画面に表示されます。</p>
+          </li>
+          <li>
+            <h3>自己分析から始める</h3>
+            <p>性格タイプ診断と経験の棚卸しで、自分の強みと、ESに書く材料を整理します。</p>
+          </li>
+          <li>
+            <h3>ESを書いて、添削に出す</h3>
+            <p>企業を選んでESを作成し、AI添削で見直します。AI添削は1回無料で試せます。</p>
+          </li>
+          <li>
+            <h3>模擬面接と企業研究で仕上げる</h3>
+            <p>模擬面接で答え方を練習し、企業研究で志望企業の情報を確認します。締切やタスクはチェックリストで管理できます。</p>
+          </li>
+        </ol>
+        <div class="howto-visual">
+          <span class="phone-frame"><img src="assets/screen-checklist.png" alt="就活のタスクを管理するチェックリスト画面"></span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<h2>規約・ポリシー</h2>
-<ul>
-<li><a href="/terms">利用規約</a></li>
-<li><a href="/privacy">プライバシーポリシー</a></li>
-</ul>
+  <!-- ブログ新着 -->
+  <section class="block soft">
+    <div class="container">
+      <h2 class="section-title">ブログ新着記事</h2>
+      <p class="section-sub">ESの書き方や面接対策など、就活の進め方をまとめています。</p>
+      <div class="post-cards">
+        <a class="post-card" href="blog/es-wordcount.html">
+          <p class="post-meta"><span class="post-tag">ES対策</span><time datetime="2026-12-27">2026年12月27日</time></p>
+          <h3>ESの字数がオーバーしたときの削り方</h3>
+          <p>削るのは思いではなく、同じ意味の繰り返し。字数を減らす3つの順番をまとめました。</p>
+        </a>
+        <a class="post-card" href="blog/interview-failure.html">
+          <p class="post-meta"><span class="post-tag">面接対策</span><time datetime="2026-12-27">2026年12月27日</time></p>
+          <h3>面接で「失敗経験を教えて」と聞かれたときの答え方</h3>
+          <p>大事なのは失敗の大きさより、その後にどう直したか。話す順番は4つです。</p>
+        </a>
+        <a class="post-card" href="blog/es-weakness.html">
+          <p class="post-meta"><span class="post-tag">ES対策</span><time datetime="2026-12-27">2026年12月27日</time></p>
+          <h3>ESで短所をどう書くか</h3>
+          <p>言い換えだけで終わらせないために。短所は場面と工夫の順番で書きます。</p>
+        </a>
+      </div>
+      <p class="more-link"><a href="blog/index.html">ブログ記事一覧を見る</a></p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq">
+    <div class="container">
+      <h2 class="section-title">よくある質問</h2>
+      <p class="section-sub">&nbsp;</p>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>就活バディはどんなアプリですか</h3>
+          <p>自己分析、ES作成・添削、模擬面接、企業研究など、就活の準備をひとつのアプリで進められる就活支援アプリです。</p>
+        </div>
+        <div class="faq-item">
+          <h3>無料で使えますか</h3>
+          <p>AI添削は1回無料で試すことができます。企業情報の一覧も無料で確認できます。2回目以降の添削など、深い利用には有料プランがあります。料金はApp Storeのアプリページでご確認ください。</p>
+        </div>
+        <div class="faq-item">
+          <h3>ES添削はどのように行われますか</h3>
+          <p>書いたESの文章に対して、AIが実際の文章への赤ペン形式で指摘を返します。点数の表示と赤ペンの量が対応するように設計されています。</p>
+        </div>
+        <div class="faq-item">
+          <h3>企業情報はどこから確認できますか</h3>
+          <p>アプリ内では企業の基本情報のほか、公式ホームページや製品ページへのリンク、関連ニュースを確認できます。</p>
+        </div>
+        <div class="faq-item">
+          <h3>対応している端末を教えてください</h3>
+          <p>iPhone向けのアプリです。対応OSのバージョンなど、詳しくはApp Storeのアプリページでご確認ください。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="container">
+    <div class="cta-band">
+      <img class="app-icon" src="assets/icon.png" alt="就活バディのアプリアイコン">
+      <div>
+        <h2>就活バディを試してみる</h2>
+        <p>自己分析からES添削、模擬面接、企業研究まで。AI添削は1回無料で試せます。</p>
+      </div>
+      <a class="btn" href="https://apps.apple.com/jp/app/id6841369523">App Storeで見る</a>
+    </div>
+  </div>
+
 </main>
-<footer>© GeezTech株式会社</footer>
+
+<footer class="site-footer">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <img src="assets/icon.png" alt="">
+      就活バディ
+    </a>
+    <nav>
+      <a href="blog/index.html">ブログ</a>
+      <a href="privacy/">プライバシーポリシー</a>
+      <a href="terms/">利用規約</a>
+    </nav>
+    <p class="copyright">© 2026 就活バディ</p>
+  </div>
+</footer>
+
 </body>
 </html>
