@@ -280,13 +280,22 @@ section.block.soft {
   border-radius: var(--radius);
   padding: 24px;
   display: flex;
-  gap: 20px;
-  align-items: flex-start;
+  flex-direction: column;
+  gap: 18px;
   background: #fff;
 }
 
+.feature-card .phone-frame {
+  order: 2;
+  flex: none;
+  align-self: center;
+  max-width: 100%;
+  margin-top: 2px;
+}
+
 .feature-card .phone-frame img {
-  width: 132px;
+  width: 280px;
+  max-width: 100%;
 }
 
 .feature-card h3 {
